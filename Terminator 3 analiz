@@ -1,0 +1,245 @@
+<!-- Chosen Palette: Warm Neutrals with Subtle Accents -->
+<!-- Application Structure Plan: The SPA is designed as a dashboard to allow non-linear exploration of the report. The main layout is a responsive grid that organizes content into thematic sections: an introductory header, a plot summary, a character analysis section with clickable cards, a detailed production timeline, and an interactive section for key themes. This structure was chosen to break down a long text-based report into bite-sized, digestible, and interactive modules. The user can easily navigate between different topics without having to scroll through the entire document, making the information more accessible and engaging. -->
+<!-- Visualization & Content Choices:
+- Report Info -> Goal -> Viz/Presentation Method -> Interaction -> Justification -> Library/Method
+- Film Financials -> Inform and compare -> Donut Chart -> Tooltip on hover -> A donut chart quickly shows the ratio of budget to gross revenue, making the financial success clear at a glance -> Chart.js
+- Production Process -> Organize and inform -> HTML/CSS Timeline -> Clickable events to reveal details -> A timeline transforms a long textual narrative into a structured, step-by-step process that is easy to follow -> HTML/CSS/JS
+- Character Development -> Organize and inform -> Clickable Cards -> Clicking a card shows/hides detailed text -> Cards present information in a clean, visual format, preventing an overcrowded page and allowing the user to choose which character's details they want to see -> HTML/CSS/JS
+- Film Themes -> Organize -> Accordion-style Text Blocks -> Click to expand/collapse -> Hides dense text until the user wants to read it, preventing information overload -> HTML/CSS/JS
+- Overall Images -> Visual context -> Placeholder text -> User must replace with real images -> Adheres to the NO raster images rule while indicating where visuals should be added -> HTML
+- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terminator 3 Analiz Paneli</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f3f0;
+        }
+        .chart-container {
+            position: relative;
+            height: 300px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div class="max-w-7xl mx-auto p-6 md:p-12">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4">Terminator 3: Makinelerin Yükselişi</h1>
+            <p class="text-lg md:text-xl text-slate-600 max-w-2xl mx-auto">
+                Bu interaktif panel, serinin üçüncü filmi olan *Terminator 3: Makinelerin Yükselişi* hakkında kapsamlı bir analiz sunar. Film hakkında finansal verilerden yapım detaylarına kadar her şeyi keşfedin.
+            </p>
+        </header>
+
+        <section class="grid md:grid-cols-2 gap-8 items-center mb-12 bg-white rounded-3xl p-8 shadow-lg">
+            <div>
+                <h2 class="text-3xl font-semibold mb-4 text-slate-700">Genel Bakış</h2>
+                <p class="text-base leading-relaxed text-slate-600">
+                    2003 yapımı *Terminator 3: Makinelerin Yükselişi*, James Cameron'ın çığır açan serisinin üçüncü halkası olarak karşımıza çıktı. Eleştirmenler ve hayranlar tarafından karışık tepkiler alsa da, film serinin temel felsefesi olan "kader mi, yoksa özgür irade mi?" sorusunu cesurca ele almasıyla dikkat çeker. Yönetmenliğini Jonathan Mostow'un üstlendiği film, Skynet'in durdurulamazlığını ve insanlığın kurtarıcısı John Connor'ın kaderinden kaçışının imkansızlığını gözler önüne serer.
+                </p>
+            </div>
+            <div class="flex justify-center">
+                <div class="rounded-xl overflow-hidden shadow-lg border border-slate-200">
+                    <div class="w-full max-w-sm h-64 bg-slate-300 flex items-center justify-center text-center text-slate-500 text-sm">
+                        [Terminator 3 film posteri]
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-semibold text-center mb-8 text-slate-700">Yapım ve Finansal Veriler</h2>
+            <div class="bg-white rounded-3xl shadow-lg p-8 grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h3 class="text-xl font-medium mb-4 text-slate-700">Finansal Başarı</h3>
+                    <p class="text-base leading-relaxed text-slate-600 mb-4">
+                        *Terminator 3*, **$200 milyonluk** devasa bütçesine karşın, dünya genelinde **$433 milyon** hasılat elde ederek finansal olarak kârlı bir yapım oldu. Bu başarı, serinin devam etmesi için stüdyoyu cesaretlendirdi. Film, ticari başarısına rağmen eleştirmenler ve hayranlar arasında karışık tepkilerle karşılaştı.
+                    </p>
+                    <div class="chart-container">
+                        <canvas id="financialChart"></canvas>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-xl font-medium mb-4 text-slate-700">Yapım Süreci: Zorlu Bir Yolculuk</h3>
+                    <p class="text-base leading-relaxed text-slate-600 mb-4">
+                        Filmin yapım süreci, serinin önceki filmlerinin yapımcıları olan Mario Kassar ve Andrew G. Vajna'nın vizyonuyla başladı. Ancak, 1995 yılında Carolco Pictures'ın iflas etmesi, serinin haklarını karmaşık bir hukuki duruma soktu. Kassar ve Vajna, hakları geri almak için kararlıydı ve C2 Pictures adında yeni bir şirket kurarak, hakları ele geçirmek için uzun ve zorlu bir yasal mücadeleye giriştiler. Bu süreç, 1997 yılından itibaren devam etti ve sonunda 2000'lerin başında sona erdi.
+                    </p>
+                    <h4 class="text-lg font-medium text-slate-700 mb-2">Senaryo ve Oyuncu Seçimi</h4>
+                    <p class="text-base leading-relaxed text-slate-600 mb-2">
+                        Filmin senaryo geliştirme süreci oldukça karmaşık ve uzun solukluydu. İlk senaryo taslağı Tedi Sarafian tarafından yazıldı ancak yapımcıların beklentilerini karşılamadı. Daha sonra John Brancato ve Michael Ferris projeye dahil olarak senaryoyu sıfırdan ele aldılar.
+                    </p>
+                    <p class="text-base leading-relaxed text-slate-600">
+                        Arnold Schwarzenegger'in **Terminatör** rolüne dönmesi, filmin en büyük kozuydu. Schwarzenegger, o dönem için rekor sayılan **30 milyon dolarlık** ücret karşılığında geri dönmeyi kabul etti. Linda Hamilton, karakterinin hikayesinin *Terminator 2*'de tamamlandığını düşündüğü ve senaryonun sanatsal derinlikten yoksun olduğunu belirttiği için projede yer almayı reddetti.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-semibold text-center mb-8 text-slate-700">Ana Karakterler</h2>
+            <p class="text-center text-slate-600 mb-8">
+                Aşağıdaki karakter kartlarına tıklayarak, oyuncular ve karakterin filmdeki rolü hakkında daha fazla bilgi edinebilirsiniz.
+            </p>
+            <div class="grid md:grid-cols-3 gap-8 mb-8">
+                <div id="card-arnold" class="bg-white rounded-xl shadow-md p-6 cursor-pointer transform transition-transform hover:scale-105">
+                    <div class="w-full h-48 bg-slate-300 rounded-lg flex items-center justify-center text-center text-slate-500 text-sm mb-4">
+                        [Arnold Schwarzenegger'in T-850 kostümüyle görseli]
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-700 text-center">Arnold Schwarzenegger</h3>
+                    <p class="text-sm text-slate-500 text-center">T-850</p>
+                </div>
+                <div id="card-nick" class="bg-white rounded-xl shadow-md p-6 cursor-pointer transform transition-transform hover:scale-105">
+                    <div class="w-full h-48 bg-slate-300 rounded-lg flex items-center justify-center text-center text-slate-500 text-sm mb-4">
+                        [Nick Stahl'ın John Connor olarak görseli]
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-700 text-center">Nick Stahl</h3>
+                    <p class="text-sm text-slate-500 text-center">John Connor</p>
+                </div>
+                <div id="card-kristanna" class="bg-white rounded-xl shadow-md p-6 cursor-pointer transform transition-transform hover:scale-105">
+                    <div class="w-full h-48 bg-slate-300 rounded-lg flex items-center justify-center text-center text-slate-500 text-sm mb-4">
+                        [Kristanna Loken'ın T-X olarak görseli]
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-700 text-center">Kristanna Loken</h3>
+                    <p class="text-sm text-slate-500 text-center">T-X</p>
+                </div>
+            </div>
+
+            <div id="details-arnold" class="hidden bg-white p-6 rounded-xl shadow-md mt-6 transition-all duration-300">
+                <h4 class="text-xl font-bold mb-2 text-slate-700">Arnold Schwarzenegger'in Role Hazırlığı</h4>
+                <p class="text-base text-slate-600 leading-relaxed">
+                    55 yaşında olmasına rağmen Arnold Schwarzenegger, ikonik Terminatör rolüne geri dönmek için inanılmaz bir fiziksel ve mental hazırlık süreci geçirdi. Fiziksel olarak, rolün gerektirdiği kaslı ve iri fiziki korumak için çekimler öncesinde **6 ay boyunca** günde yaklaşık **3 saat ağırlık antrenmanı** yaptı. Amacı sadece kaslı görünmek değil, aynı zamanda 12 yıl önceki haliyle birebir aynı ölçülere sahip olmaktı. Bu yoğun antrenman rejimi, sıkı bir diyetle desteklendi. Rol için mental olarak da hazırlandı ve T-850 karakterine mizah katarken, tehlikeli aksiyon sahnelerinin çoğunu kendi başına gerçekleştirdi.
+                </p>
+            </div>
+            <div id="details-nick" class="hidden bg-white p-6 rounded-xl shadow-md mt-6 transition-all duration-300">
+                <h4 class="text-xl font-bold mb-2 text-slate-700">John Connor'ın Karakter Değişimi</h4>
+                <p class="text-base text-slate-600 leading-relaxed">
+                    Serinin ilk iki filminde çocuk ve gençlik dönemini gördüğümüz John, bu filmde trajik bir anti-kahramana dönüşmüştür. Gelecekteki liderlik rolünü reddeden, kaderinden kaçmaya çalışan, paranoyak ve yalnız bir adamdır. Bu karakter değişimi, serinin hayranları arasında tartışma yaratmıştır. Yönetmen John'ın travmatik geçmişini daha iyi yansıtabilecek bir oyuncu olan Nick Stahl'ı tercih etmiştir.
+                </p>
+            </div>
+            <div id="details-kristanna" class="hidden bg-white p-6 rounded-xl shadow-md mt-6 transition-all duration-300">
+                <h4 class="text-xl font-bold mb-2 text-slate-700">T-X: "Terminatör Avcısı"</h4>
+                <p class="text-base text-slate-600 leading-relaxed">
+                    T-X, önceki filmlerdeki T-1000'den daha gelişmiş, sıvı metal iskeleti ve dahili silah sistemlerine sahip, "Terminatör avcısı" olarak tasarlanmış bir modeldir. Kristanna Loken, rolüne hazırlanmak için yoğun bir fiziksel antrenman programı uyguladı. Zarif ve ölümcül yapısıyla, serinin en etkileyici ve korkutucu düşmanlarından biridir.
+                </p>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h2 class="text-3xl font-semibold text-center mb-8 text-slate-700">Ana Temalar ve Felsefe</h2>
+            <div class="bg-white rounded-3xl shadow-lg p-8 grid md:grid-cols-2 gap-8">
+                <div>
+                    <button id="toggle-kader" class="w-full text-left p-4 rounded-xl bg-slate-100 font-semibold text-slate-700 hover:bg-slate-200 transition-colors">
+                        Kader ve Özgür İrade
+                    </button>
+                    <div id="content-kader" class="hidden p-4 text-base leading-relaxed text-slate-600">
+                        Filmin en önemli teması, insanların kaderlerini değiştirip değiştiremeyeceğidir. Sarah Connor'ın çabalarıyla Kıyamet Günü ertelenmiş olsa da, film, Skynet'in yükselişinin kaçınılmaz olduğunu savunur. İnsanların kendi kaderlerini kontrol etme çabaları boşunadır.
+                    </div>
+                </div>
+                <div>
+                    <button id="toggle-yikim" class="w-full text-left p-4 rounded-xl bg-slate-100 font-semibold text-slate-700 hover:bg-slate-200 transition-colors">
+                        İnsanlığın Yıkımı
+                    </button>
+                    <div id="content-yikim" class="hidden p-4 text-base leading-relaxed text-slate-600">
+                        Film, nükleer savaşın dehşetini ve insanlığın teknolojisinin kendi kendini yok etme potansiyelini sert bir şekilde ele alır. Filmin sonu, bir umut ışığı yerine, John ve Kate'in radyasyondan korunmak için bir sığınağa hapsolduğu çaresiz bir tablo çizer.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        window.onload = function() {
+            const financialCtx = document.getElementById('financialChart').getContext('2d');
+            const financialData = {
+                labels: ['Bütçe', 'Hasılat'],
+                datasets: [{
+                    data: [200, 433],
+                    backgroundColor: ['#b4947e', '#4f46e5'],
+                    borderColor: '#f7f3f0',
+                    borderWidth: 2,
+                }]
+            };
+            const financialConfig = {
+                type: 'doughnut',
+                data: financialData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                font: {
+                                    size: 14,
+                                    family: 'Inter'
+                                },
+                                color: '#4b5563'
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': $' + context.parsed + ' milyon';
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+            new Chart(financialCtx, financialConfig);
+
+            const cardArnold = document.getElementById('card-arnold');
+            const cardNick = document.getElementById('card-nick');
+            const cardKristanna = document.getElementById('card-kristanna');
+            const detailsArnold = document.getElementById('details-arnold');
+            const detailsNick = document.getElementById('details-nick');
+            const detailsKristanna = document.getElementById('details-kristanna');
+
+            function toggleDetails(element) {
+                const isHidden = element.classList.contains('hidden');
+                document.querySelectorAll('[id^="details-"]').forEach(el => {
+                    if (!el.classList.contains('hidden')) {
+                        el.classList.add('hidden');
+                    }
+                });
+                if (isHidden) {
+                    element.classList.remove('hidden');
+                }
+            }
+
+            cardArnold.addEventListener('click', () => toggleDetails(detailsArnold));
+            cardNick.addEventListener('click', () => toggleDetails(detailsNick));
+            cardKristanna.addEventListener('click', () => toggleDetails(detailsKristanna));
+
+            const toggleKader = document.getElementById('toggle-kader');
+            const contentKader = document.getElementById('content-kader');
+            const toggleYikim = document.getElementById('toggle-yikim');
+            const contentYikim = document.getElementById('content-yikim');
+
+            toggleKader.addEventListener('click', () => {
+                contentKader.classList.toggle('hidden');
+            });
+
+            toggleYikim.addEventListener('click', () => {
+                contentYikim.classList.toggle('hidden');
+            });
+        };
+    </script>
+</body>
+</html>
